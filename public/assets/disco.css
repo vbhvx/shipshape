@@ -1,0 +1,47 @@
+/* Disco Energy layer for the marketing pages, loaded after the kit and each page's inline styles.
+   The palette itself lives in each page's :root (--p-*). This file holds what the palette cannot:
+   text-safe oranges, the signature accent bar, warm grounds and the motion rules. */
+
+:root {
+  --disco-orange: #ff5c1a;
+  --disco-orange-text: #b8400c;   /* 5.3:1 on #fff8f3, for links and small text */
+  --disco-orange-large: #e04b0f;  /* 3.9:1, for large headline words only */
+  --disco-gold: #c9a66b;
+  --disco-glow: 0 0 0 1px rgb(255 92 26 / .25), 0 8px 28px -6px rgb(255 92 26 / .45);
+  /* the lit ground behind product UI: a warm peach instead of the kit's sand */
+  --ground-bg: #ffd9c4; --ground-surface: #ffe8da; --ground-ink: #2a1a10; --ground-muted: #6b4a36; --ground-accent: #e04b0f;
+}
+
+::selection { background: var(--disco-orange); color: #0f0f12; }
+
+/* orange as text: darker shades on light grounds so it stays readable */
+.hl { color: var(--disco-orange-large); }
+.link { color: var(--disco-orange-text); }
+.ground-brand .link { color: var(--ink); }
+.footer--dark .hl, .ground-inverse .hl { color: var(--disco-orange); }
+.footer--dark .link, .ground-inverse .link { color: var(--ink); }
+.footer--dark .close__word { color: var(--disco-orange); }
+
+/* the current page in the nav: a thick orange underline */
+.nav__link[aria-current="page"] { text-decoration-color: var(--disco-orange); text-decoration-thickness: 3px; }
+.nav__link { transition: color var(--dur) var(--ease); }
+
+/* primary buttons brighten and glow on hover (max 1.03 scale per the system) */
+.btn--primary { transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.btn--primary:hover { background: #ff7340; box-shadow: var(--disco-glow); }
+.btn--primary:active { background: #e04b0f; transform: scale(.98); }
+
+/* the signature motif: a short orange-to-gold bar on top of cards */
+.card { position: relative; }
+.card::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; z-index: 1;
+  background: linear-gradient(90deg, var(--disco-orange), var(--disco-gold));
+  transform: scaleX(0); transform-origin: left; transition: transform 320ms var(--ease);
+}
+.card:hover::before, .card:focus-within::before { transform: scaleX(1); }
+
+:focus-visible { outline-color: var(--disco-orange); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before, .btn--primary { transition: none; }
+}
