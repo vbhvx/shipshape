@@ -1,0 +1,40 @@
+/* Shared page CSS for the marketing sub-pages (explore, pricing, about, contact, docs).
+   Same tokens as public/landing/index.html; only what sits inside a visual. */
+.nav__logo img { width: 24px; height: 24px; border-radius: 6px; }
+.nav__link[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+/* the product cards drawn in HTML inside a hero frame (same look as the landing collage) */
+.pcf { container-type: inline-size; display: grid; align-content: center; gap: var(--s-4); }
+.pc { background: #fff; color: #161616; border: 1px solid #e3e3e3; padding: 20px 22px; display: grid; align-content: start; gap: 12px; font: 400 15px/1.4 var(--font-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 22px 48px -22px rgb(0 0 0 / .35); }
+.pc .lbl { color: #6b6b6b; font-size: 13px; }
+.pc b { font-weight: 500; }
+.pc code { font: 400 13px/1.5 var(--font-mono); }
+.pc .row { display: flex; justify-content: space-between; gap: 16px; padding-top: 10px; border-top: 1px solid #ececec; }
+.pc .ok { color: #1f7a4d; font-weight: 500; }
+.pc .acc { color: #b8400c; font-weight: 500; }
+.pc-app { padding: 0; gap: 0; overflow: hidden; }
+.pc-app__bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #ececec; font-weight: 500; }
+.pc-app__bar i { width: 9px; height: 9px; border-radius: 50%; background: #dcdcdc; }
+.pc-app__tabs { display: flex; gap: 18px; padding: 10px 16px; border-bottom: 1px solid #ececec; color: #6b6b6b; font-size: 13px; }
+.pc-app__tabs .on { color: #161616; font-weight: 500; }
+.pc-app__body { padding: 16px; display: grid; gap: 10px; }
+.pc-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.pc-meter { height: 8px; background: #eef0f5; }
+.pc-meter i { display: block; height: 100%; background: #ff5c1a; }
+@media (max-width: 639px) { .pc-pair { grid-template-columns: minmax(0, 1fr); } .pc .row:nth-of-type(n+5) { display: none; } }
+
+/* the 60-30-10 tone of the landing */
+.hl { color: var(--p-accent); }
+.link { color: var(--p-accent); }
+.ground-brand .link { color: var(--ink); }
+.footer--dark .hl, .ground-inverse .hl { color: color-mix(in oklab, var(--p-accent) 58%, #fff); background: none; }
+.footer--dark .link, .ground-inverse .link { color: var(--ink); }
+.ground-brand .btn--primary { box-shadow: none; }
+
+/* a hero__media that holds drawn product cards instead of a photograph */
+.hero__media.pcf { padding: clamp(var(--s-5), 4vw, var(--s-7)); }
+@media (max-width: 1023px) { .hero--split .hero__media.pcf { flex: none; height: auto; overflow: visible; } }
+
+/* a row's second line sits under its name */
+.rows__name small { display: block; margin-top: var(--s-1); font: 400 var(--t-small)/1.45 var(--font-text); color: var(--muted); }
