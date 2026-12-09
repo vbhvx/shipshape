@@ -19,7 +19,7 @@ jobs:
       REQUIRE_SANDBOX_E2E: '1'
       SANDBOX_DOCKER_IMAGE: shipshape-sandbox:node24
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 24
