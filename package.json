@@ -23,19 +23,19 @@
     "preflight:gemini": "tsx scripts/preflight-gemini.ts"
   },
   "dependencies": {
-    "@clerk/nextjs": "^7.9.21",
+    "@clerk/nextjs": "^7.12.0",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "@types/diff": "^7.0.2",
-    "@types/jszip": "^3.4.0",
+    "@types/jszip": "^3.4.1",
     "diff": "^9.0.0",
-    "dotenv": "^18.0.9",
+    "dotenv": "^18.0.10",
     "jszip": "^3.10.2",
-    "lucide-react": "^1.61.0",
-    "next": "16.4.3",
+    "lucide-react": "^1.88.0",
+    "next": "16.5.0",
     "pg": "^8.23.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -45,12 +45,12 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
-    "playwright": "^1.64.1",
+    "eslint-config-next": "16.5.0",
+    "playwright": "^1.65.2",
     "prisma": "^7.10.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   }
 }
