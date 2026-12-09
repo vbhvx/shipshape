@@ -1,0 +1,56 @@
+{
+  "name": "shipshape-app",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:migrate": "prisma migrate deploy",
+    "db:generate": "prisma generate",
+    "test:watch": "vitest",
+    "test": "vitest run",
+    "benchmark:gemini": "node scripts/benchmark-gemini.mjs",
+    "benchmark:e2e": "node --no-warnings --experimental-strip-types scripts/benchmark-e2e.mjs",
+    "benchmark:fixtures": "tsx scripts/benchmark-fixtures.ts",
+    "benchmark:live": "tsx scripts/benchmark-live-gemini.ts",
+    "benchmark:live:pilot": "tsx scripts/benchmark-live-gemini.ts --pilot",
+    "preflight:gemini": "tsx scripts/preflight-gemini.ts"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.9.21",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@types/diff": "^7.0.2",
+    "@types/jszip": "^3.4.0",
+    "diff": "^9.0.0",
+    "dotenv": "^18.0.9",
+    "jszip": "^3.10.2",
+    "lucide-react": "^1.61.0",
+    "next": "16.4.3",
+    "pg": "^8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^22.20.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.3",
+    "playwright": "^1.64.1",
+    "prisma": "^7.10.1",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.0.5"
+  }
+}
