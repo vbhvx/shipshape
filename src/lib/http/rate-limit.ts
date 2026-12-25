@@ -164,4 +164,12 @@ export const RateLimits = {
   get mutation(): RateLimitPolicy {
     return { name: 'mutation', limit: envInt('RATE_LIMIT_MUTATIONS_PER_MINUTE', 60), windowMs: 60_000 };
   },
+  /** Account settings, billing and support writes. */
+  get account(): RateLimitPolicy {
+    return { name: 'account', limit: envInt('RATE_LIMIT_ACCOUNT_PER_MINUTE', 30), windowMs: 60_000 };
+  },
+  /** API key creation, card changes, deactivation and deletion. */
+  get sensitive(): RateLimitPolicy {
+    return { name: 'account_sensitive', limit: envInt('RATE_LIMIT_SENSITIVE_PER_10_MIN', 10), windowMs: 600_000 };
+  },
 };

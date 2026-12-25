@@ -7,6 +7,7 @@ import { isGeminiConfigured, PRIMARY_MODEL } from '@/modules/ai/gemini-provider'
 import { requireAuth, requireOwnedProject } from '@/lib/auth/session';
 import { apiRoute, readJsonBody } from '@/lib/http/handler';
 import { forbidden, validationFailed } from '@/lib/http/errors';
+import { enforceUsageLimit } from '@/lib/flow/store';
 import { enforceRateLimit, RateLimits } from '@/lib/http/rate-limit';
 import { newId } from '@/lib/ids';
 
@@ -34,6 +35,8 @@ export const POST = apiRoute<{ projectId: string }>('projects.generate', async (
   await assertNoActiveRun(projectId);
   // Counted only once the request is valid and runnable, so rejected requests do not burn quota.
   await enforceRateLimit(RateLimits.generation, user.id);
+  await enforceUsageLimit(user.id, 'builds');
+  await enforceUsageLimit(user.id, 'ai');
 
   let plan = parsed.data.plan as ApplicationPlan | undefined;
 

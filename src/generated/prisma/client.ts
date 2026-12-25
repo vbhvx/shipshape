@@ -166,3 +166,43 @@ export type EvalCase = Prisma.EvalCaseModel
  * 
  */
 export type EvalRun = Prisma.EvalRunModel
+/**
+ * Model AccountProfile
+ * 
+ */
+export type AccountProfile = Prisma.AccountProfileModel
+/**
+ * Model ApiKey
+ * 
+ */
+export type ApiKey = Prisma.ApiKeyModel
+/**
+ * Model Subscription
+ * 
+ */
+export type Subscription = Prisma.SubscriptionModel
+/**
+ * Model PaymentCard
+ * 
+ */
+export type PaymentCard = Prisma.PaymentCardModel
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = Prisma.InvoiceModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
+ * Model SupportThread
+ * 
+ */
+export type SupportThread = Prisma.SupportThreadModel
+/**
+ * Model SupportMessage
+ * 
+ */
+export type SupportMessage = Prisma.SupportMessageModel

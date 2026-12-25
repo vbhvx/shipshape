@@ -75,7 +75,15 @@ export const ModelName = {
   AgentApproval: 'AgentApproval',
   EvalSuite: 'EvalSuite',
   EvalCase: 'EvalCase',
-  EvalRun: 'EvalRun'
+  EvalRun: 'EvalRun',
+  AccountProfile: 'AccountProfile',
+  ApiKey: 'ApiKey',
+  Subscription: 'Subscription',
+  PaymentCard: 'PaymentCard',
+  Invoice: 'Invoice',
+  Notification: 'Notification',
+  SupportThread: 'SupportThread',
+  SupportMessage: 'SupportMessage'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -480,6 +488,124 @@ export const EvalRunScalarFieldEnum = {
 } as const
 
 export type EvalRunScalarFieldEnum = (typeof EvalRunScalarFieldEnum)[keyof typeof EvalRunScalarFieldEnum]
+
+
+export const AccountProfileScalarFieldEnum = {
+  userId: 'userId',
+  organization: 'organization',
+  role: 'role',
+  stack: 'stack',
+  theme: 'theme',
+  language: 'language',
+  timezone: 'timezone',
+  notifyProduct: 'notifyProduct',
+  notifyBuilds: 'notifyBuilds',
+  notifyBilling: 'notifyBilling',
+  workspaceName: 'workspaceName',
+  region: 'region',
+  environment: 'environment',
+  defaultModel: 'defaultModel',
+  onboardingStep: 'onboardingStep',
+  onboardedAt: 'onboardedAt',
+  pendingPlan: 'pendingPlan',
+  deactivatedAt: 'deactivatedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AccountProfileScalarFieldEnum = (typeof AccountProfileScalarFieldEnum)[keyof typeof AccountProfileScalarFieldEnum]
+
+
+export const ApiKeyScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  prefix: 'prefix',
+  keyHash: 'keyHash',
+  lastUsedAt: 'lastUsedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ApiKeyScalarFieldEnum = (typeof ApiKeyScalarFieldEnum)[keyof typeof ApiKeyScalarFieldEnum]
+
+
+export const SubscriptionScalarFieldEnum = {
+  userId: 'userId',
+  plan: 'plan',
+  status: 'status',
+  cancelAtPeriodEnd: 'cancelAtPeriodEnd',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SubscriptionScalarFieldEnum = (typeof SubscriptionScalarFieldEnum)[keyof typeof SubscriptionScalarFieldEnum]
+
+
+export const PaymentCardScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  brand: 'brand',
+  last4: 'last4',
+  expMonth: 'expMonth',
+  expYear: 'expYear',
+  isDefault: 'isDefault',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentCardScalarFieldEnum = (typeof PaymentCardScalarFieldEnum)[keyof typeof PaymentCardScalarFieldEnum]
+
+
+export const InvoiceScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  number: 'number',
+  plan: 'plan',
+  amountCents: 'amountCents',
+  status: 'status',
+  description: 'description',
+  createdAt: 'createdAt'
+} as const
+
+export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  kind: 'kind',
+  title: 'title',
+  body: 'body',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const SupportThreadScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  subject: 'subject',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SupportThreadScalarFieldEnum = (typeof SupportThreadScalarFieldEnum)[keyof typeof SupportThreadScalarFieldEnum]
+
+
+export const SupportMessageScalarFieldEnum = {
+  id: 'id',
+  threadId: 'threadId',
+  author: 'author',
+  body: 'body',
+  createdAt: 'createdAt'
+} as const
+
+export type SupportMessageScalarFieldEnum = (typeof SupportMessageScalarFieldEnum)[keyof typeof SupportMessageScalarFieldEnum]
 
 
 export const SortOrder = {

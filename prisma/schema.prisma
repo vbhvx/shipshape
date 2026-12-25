@@ -19,6 +19,13 @@ model User {
   updatedAt DateTime  @updatedAt
   projects  Project[]
   clerkId   String?   @unique
+  accountProfile AccountProfile?
+  apiKeys        ApiKey[]
+  subscription   Subscription?
+  paymentCards   PaymentCard[]
+  invoices       Invoice[]
+  notifications  Notification[]
+  supportThreads SupportThread[]
 
   @@map("users")
 }
@@ -459,4 +466,134 @@ model EvalRun {
 
   @@index([suiteId, createdAt])
   @@map("eval_runs")
+}
+
+// ---------------------------------------------------------------------------
+// Account flow (identity itself stays with Clerk; these rows are keyed by the app user,
+// which maps 1:1 to a Clerk user id through users.clerkId).
+// ---------------------------------------------------------------------------
+
+model AccountProfile {
+  userId           String    @id
+  organization     String    @default("")
+  role             String    @default("")
+  stack            String    @default("nextjs")
+  theme            String    @default("dark")
+  language         String    @default("en")
+  timezone         String    @default("UTC")
+  notifyProduct    Boolean   @default(true)
+  notifyBuilds     Boolean   @default(true)
+  notifyBilling    Boolean   @default(true)
+  workspaceName    String    @default("")
+  region           String    @default("")
+  environment      String    @default("")
+  defaultModel     String    @default("")
+  onboardingStep   Int       @default(1)
+  onboardedAt      DateTime?
+  pendingPlan      String?
+  deactivatedAt    DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("account_profiles")
+}
+
+model ApiKey {
+  id         String    @id @default(uuid())
+  userId     String
+  name       String
+  prefix     String
+  keyHash    String    @unique
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("api_keys")
+}
+
+model Subscription {
+  userId            String   @id
+  plan              String   @default("free") // free, builder, team
+  status            String   @default("active") // active, canceled
+  cancelAtPeriodEnd Boolean  @default(false)
+  periodStart       DateTime @default(now())
+  periodEnd         DateTime
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+model PaymentCard {
+  id         String   @id @default(uuid())
+  userId     String
+  brand      String
+  last4      String
+  expMonth   Int
+  expYear    Int
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("payment_cards")
+}
+
+model Invoice {
+  id          String   @id @default(uuid())
+  userId      String
+  number      String   @unique
+  plan        String
+  amountCents Int
+  status      String   @default("paid")
+  description String   @default("")
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("invoices")
+}
+
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  kind      String    @default("info")
+  title     String
+  body      String    @default("")
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("notifications")
+}
+
+model SupportThread {
+  id        String           @id @default(uuid())
+  userId    String
+  subject   String
+  status    String           @default("open") // open, closed
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  SupportMessage[]
+
+  @@index([userId])
+  @@map("support_threads")
+}
+
+model SupportMessage {
+  id        String        @id @default(uuid())
+  threadId  String
+  author    String        @default("user") // user, support
+  body      String
+  createdAt DateTime      @default(now())
+  thread    SupportThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId])
+  @@map("support_messages")
 }

@@ -6,6 +6,7 @@ import { isGeminiConfigured, PRIMARY_MODEL } from '@/modules/ai/gemini-provider'
 import { requireAuth, requireOwnedProject, requireProjectVersion } from '@/lib/auth/session';
 import { apiRoute, readJsonBody } from '@/lib/http/handler';
 import { validationFailed } from '@/lib/http/errors';
+import { enforceUsageLimit } from '@/lib/flow/store';
 import { enforceRateLimit, RateLimits } from '@/lib/http/rate-limit';
 import { newId } from '@/lib/ids';
 
@@ -32,6 +33,8 @@ export const POST = apiRoute<{ projectId: string }>('projects.modify', async (re
   }
 
   await enforceRateLimit(RateLimits.generation, user.id);
+  await enforceUsageLimit(user.id, 'builds');
+  await enforceUsageLimit(user.id, 'ai');
 
   const runId = newId('run_mod');
   const chosenProvider = isGeminiConfigured() ? 'gemini' : 'deterministic';

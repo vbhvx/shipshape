@@ -110,6 +110,12 @@ export default function ApplicationsChatPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSignedIn]);
 
+  // A template's "Use template" link opens the builder with its prompt filled in (not auto-started).
+  useEffect(() => {
+    const fromQuery = new URLSearchParams(window.location.search).get('prompt');
+    if (fromQuery) setPrompt(fromQuery.slice(0, 4000));
+  }, []);
+
   const quickStarters = [
     {
       title: 'Kanban Sprint Board',

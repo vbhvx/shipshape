@@ -5,6 +5,7 @@ import { requireAuth, requireOwnedProject } from '@/lib/auth/session';
 import { apiRoute, readJsonBody } from '@/lib/http/handler';
 import { assertNoActiveRun } from '@/server/jobs/run-lifecycle';
 import { notFound, validationFailed } from '@/lib/http/errors';
+import { enforceUsageLimit } from '@/lib/flow/store';
 import { enforceRateLimit, RateLimits } from '@/lib/http/rate-limit';
 
 type Params = { projectId: string };
@@ -22,11 +23,13 @@ export const POST = apiRoute<Params>('projects.plan.create', async (req, { param
   // A new plan moves the project to `planning`, which is not a legal step out of `generating`.
   await assertNoActiveRun(projectId);
   await enforceRateLimit(RateLimits.planning, user.id);
+  await enforceUsageLimit(user.id, 'ai');
 
   const existingSpec = await db.getSpecification(projectId);
   const plan = await createPlanFromPrompt(projectId, project.name, parsed.data.prompt, existingSpec);
 
   await db.saveSpecification(plan.specification);
+  await db.recordAudit('plan_requested', projectId, user.id);
   await db.updateProject(projectId, { description: parsed.data.prompt, status: 'planning' });
 
   return Response.json({ success: true, plan });

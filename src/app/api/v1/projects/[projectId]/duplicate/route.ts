@@ -1,6 +1,7 @@
 import { db } from '@/lib/db';
 import { requireAuth, requireOwnedProject } from '@/lib/auth/session';
 import { apiRoute } from '@/lib/http/handler';
+import { enforceUsageLimit } from '@/lib/flow/store';
 import { enforceRateLimit, RateLimits } from '@/lib/http/rate-limit';
 import { newId } from '@/lib/ids';
 
@@ -9,6 +10,7 @@ export const POST = apiRoute<{ projectId: string }>('projects.duplicate', async 
   const { projectId } = await params;
   const project = await requireOwnedProject(projectId, user.id);
   await enforceRateLimit(RateLimits.mutation, user.id);
+  await enforceUsageLimit(user.id, 'projects');
 
   const newProjectId = newId('proj');
   const newProject = await db.createProject({

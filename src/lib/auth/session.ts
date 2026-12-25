@@ -1,5 +1,7 @@
 import { auth, currentUser } from '@clerk/nextjs/server';
+import { headers } from 'next/headers';
 import { db } from '@/lib/db';
+import { flowStoreAvailable } from '@/lib/flow/store';
 import { notFound } from '@/lib/http/errors';
 import type { User } from '@/types';
 
@@ -20,6 +22,60 @@ export class AuthSessionError extends Error {
  * Never links an existing account by email alone.
  */
 export async function requireAuth(): Promise<User> {
+  const keyUser = await resolveApiKeyUser();
+  if (keyUser) {
+    return keyUser;
+  }
+  return requireClerkSession();
+}
+
+/** `Authorization: Bearer shp_...` (an API key created in Security). Null when no key was sent. */
+async function resolveApiKeyUser(): Promise<User | null> {
+  let authorization: string | null = null;
+  try {
+    authorization = (await headers()).get('authorization');
+  } catch {
+    return null; // not inside a request scope
+  }
+  if (!authorization || !flowStoreAvailable()) return null;
+  const { authenticateApiKey } = await import('@/lib/flow/store');
+  const userId = await authenticateApiKey(authorization);
+  if (!userId) {
+    throw new AuthSessionError('Invalid or revoked API key', 401);
+  }
+  const user = await db.getUser(userId);
+  if (!user) throw new AuthSessionError('Invalid or revoked API key', 401);
+  return user;
+}
+
+/**
+ * Cookie session only (Clerk). Account management (keys, billing, deletion) uses this so an API key
+ * can never manage keys or the account itself. Rejects deactivated accounts.
+ */
+export async function requireClerkSession(): Promise<User> {
+  const user = await resolveClerkUser();
+  if (flowStoreAvailable()) {
+    const { prisma } = await import('@/lib/db/prisma');
+    const profile = await prisma.accountProfile.findUnique({ where: { userId: user.id }, select: { deactivatedAt: true } });
+    if (profile?.deactivatedAt) {
+      throw new AuthSessionError('This account is deactivated. Reactivate it to continue.', 403);
+    }
+  }
+  return user;
+}
+
+/** Account endpoints that must work for a deactivated user (reactivate, delete). */
+export async function requireClerkSessionAllowDeactivated(): Promise<User> {
+  return resolveClerkUser();
+}
+
+/** True when the signed-in Clerk user's primary email is verified (needed to create API keys). */
+export async function hasVerifiedEmail(): Promise<boolean> {
+  const clerkUser = await currentUser();
+  return clerkUser?.primaryEmailAddress?.verification?.status === 'verified';
+}
+
+async function resolveClerkUser(): Promise<User> {
   const { userId } = await auth();
 
   if (!userId) {

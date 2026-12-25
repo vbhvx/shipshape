@@ -3,6 +3,7 @@ import { CreateProjectSchema } from '@/types';
 import { requireAuth } from '@/lib/auth/session';
 import { apiRoute, readJsonBody } from '@/lib/http/handler';
 import { validationFailed } from '@/lib/http/errors';
+import { enforceUsageLimit } from '@/lib/flow/store';
 import { enforceRateLimit, RateLimits } from '@/lib/http/rate-limit';
 import { newId } from '@/lib/ids';
 
@@ -16,6 +17,7 @@ export const GET = apiRoute('projects.list', async () => {
 export const POST = apiRoute('projects.create', async (req) => {
   const user = await requireAuth();
   await enforceRateLimit(RateLimits.mutation, user.id);
+  await enforceUsageLimit(user.id, 'projects');
 
   const parsed = CreateProjectSchema.safeParse(await readJsonBody(req));
   if (!parsed.success) {
