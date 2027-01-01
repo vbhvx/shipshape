@@ -29,7 +29,7 @@
     "@clerk/nextjs": "^7.9.21",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "diff": "^9.0.0",
+    "diff": "^10.0.1",
     "dotenv": "^18.0.9",
     "jszip": "^3.10.2",
     "lucide-react": "^1.61.0",
